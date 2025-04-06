@@ -1,22 +1,16 @@
-# main python imports
 import asyncio
-
 import logging
 import logging.handlers
 import os
-
-# DB Imports
-from db import Database
-
-# discord imports
 import discord
 from discord.ext import commands
 from dotenv import load_dotenv
+from db import Database
 
-# load env
+# load .env file
 load_dotenv()
 
-# Var
+#bot vars
 cogs = ["cogs.basiccommands", "cogs.musicplayer", "cogs.misc"]
 token = os.getenv("DISCORD_TOKEN")
 prefix = os.getenv("DISCORD_PREFIX")
