@@ -1,5 +1,5 @@
 # Use Python 3.13 (or the latest available Python version image)
-FROM --platform=linux/amd64 python:3.13-slim-bookworm as build
+FROM python:3.13-slim-bookworm
 
 # Set the working directory in the container
 WORKDIR /app
