@@ -60,7 +60,7 @@ jobs:
 
       - name: Build Docker image with version tag
         run: |
-          docker build -t courscant.tuxen.dev/tux/echo-knight:${{ env.new_tag }} .
+          docker build --platform linux/amd64 -t courscant.tuxen.dev/tux/echo-knight:${{ env.new_tag }} .
 
       - name: Push Docker image to Gitea Docker repository
         run: |
