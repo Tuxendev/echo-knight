@@ -1,0 +1,56 @@
+name: Lint with Ruff
+
+on:
+  push:
+    branches:
+      - '*'  # This will trigger on push to any branch
+  pull_request:
+    branches:
+      - 'main'  # This will trigger on pull requests to any branch
+
+jobs:
+  ruff-lint:
+    runs-on: ubuntu-latest
+    container:
+      image: catthehacker/ubuntu:act-latest
+    
+    steps:
+      # Checkout the repository
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Set up Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # Install dependencies (this includes Ruff)
+      - name: Install Ruff
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff
+
+      # Run Ruff to lint the repository
+      - name: Run Ruff Lint
+        id: lint
+        continue-on-error: true
+        run: |
+          ruff check .  # This will lint the repository
+
+      # Run Ruff to auto-fix issues (if supported by Ruff)
+      - name: Auto-fix with Ruff
+        continue-on-error: true
+        run: |
+          ruff check --fix .  # Apply fixes automatically to files
+          ruff format .
+
+      # Commit and push the changes if fixes were made
+      - name: Commit and push fixes
+        continue-on-error: true
+        run: |
+          git config --global user.email "isb@tuxen.dev"
+          git config --global user.name "Imperial Security Bureau"
+          git add .
+          git diff --cached --quiet || git commit -m "refactor: fixed previous commit for the glory of the Empire"  # Commit only if there are changes
+          git push origin HEAD

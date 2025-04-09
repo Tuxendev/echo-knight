@@ -10,7 +10,7 @@ from db import Database
 # load .env file
 load_dotenv()
 
-#bot vars
+# bot vars
 cogs = ["cogs.basiccommands", "cogs.musicplayer", "cogs.misc"]
 token = os.getenv("DISCORD_TOKEN")
 prefix = os.getenv("DISCORD_PREFIX")
