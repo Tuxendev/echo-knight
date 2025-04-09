@@ -1,21 +1,15 @@
-# Use Alpine as base image with Python 3.13
-FROM python:3.13-alpine
+# Use Python 3.13 (or the latest available Python version image)
+FROM python:3.13-slim
 
-# Set environment variables
-ENV PYTHONUNBUFFERED=1
-
-# Set working directory
+# Set the working directory in the container
 WORKDIR /app
 
-# Copy the Python bot and the requirements file into the container
-COPY . /app
+# Copy the current directory contents into the container at /app
+# This will exclude the lavalink folder due to the .dockerignore
+COPY . /app/
 
-# Install dependencies
-RUN apk add --no-cache --update \
-    build-base \
-    libffi-dev \
-    && pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -r requirements.txt
+# Install the dependencies specified in requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Run the bot
+# Run the bot when the container starts
 CMD ["python", "echoknight.py"]
