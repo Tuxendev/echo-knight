@@ -1,8 +1,8 @@
 name: Build and Push Docker Image
 
+#manual dispatch for now
 on:
   workflow_dispatch:
-  #push:
 
 jobs:
   build:
