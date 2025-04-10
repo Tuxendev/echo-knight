@@ -8,7 +8,7 @@ WORKDIR /app
 COPY . /app/
 
 # Install the dependencies specified in requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt
 
 # Ensure the bot script has executable permissions
 RUN chmod +x /app/echoknight.py
