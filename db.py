@@ -21,13 +21,13 @@ class Database:
         db_host = os.getenv("DB_HOST")
         db_port = os.getenv("DB_PORT")
         db_params = {
-            "host": db_host ,
+            "host": db_host,
             "port": db_port,
-                "user": db_user,
-                "password": db_pass,
-                "database": db_name,
-                "min_size": 10,
-                "max_size": 20,
+            "user": db_user,
+            "password": db_pass,
+            "database": db_name,
+            "min_size": 10,
+            "max_size": 20,
         }
 
         try:

@@ -12,10 +12,10 @@ from discord.ext import commands
 class MusicPlayer(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        self.lavalink = os.getenv('LAVALINK_URI')
+        self.lavalink = os.getenv("LAVALINK_URI")
 
     async def cog_load(self) -> None:
-        nodes = [wavelink.Node(uri=self.lavalink , password="youshallnotpass")]
+        nodes = [wavelink.Node(uri=self.lavalink, password="youshallnotpass")]
         await wavelink.Pool.connect(nodes=nodes, client=self.bot, cache_capacity=100)
 
     @commands.Cog.listener()
