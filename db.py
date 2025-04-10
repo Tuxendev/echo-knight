@@ -1,9 +1,10 @@
 # db.py
 # functions for connecting to postgreSQL
 
-import os
-import asyncpg
 import logging
+import os
+
+import asyncpg
 
 
 class Database:
@@ -13,30 +14,22 @@ class Database:
         self.db = None
 
     async def setup(self) -> None:
-        current_host = os.getenv("DEV_HOST")
+        # pulls DB params and puts them in an array for use with create_pool
         db_user = os.getenv("DB_USER")
         db_pass = os.getenv("DB_PASS")
         db_name = os.getenv("DB_NAME")
+        db_host = os.getenv("DB_HOST")
+        db_port = os.getenv("DB_PORT")
+        db_params = {
+            "host": db_host,
+            "port": db_port,
+            "user": db_user,
+            "password": db_pass,
+            "database": db_name,
+            "min_size": 10,
+            "max_size": 20,
+        }
 
-        if current_host == "dietpi":
-            db_params = {
-                "host": os.getenv("DB_HOST_LOCAL"),
-                "user": db_user,
-                "password": db_pass,
-                "database": db_name,
-                "min_size": 10,
-                "max_size": 20,
-            }
-        else:
-            db_params = {
-                "host": os.getenv("DB_HOST_REMOTE"),
-                "port": int(os.getenv("DB_PORT")),
-                "user": db_user,
-                "password": db_pass,
-                "database": db_name,
-                "min_size": 10,
-                "max_size": 20,
-            }
         try:
             self.db = await asyncpg.create_pool(**db_params)
             logging.info("PostgreSQL - Database connection established")

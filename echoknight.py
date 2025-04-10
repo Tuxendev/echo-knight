@@ -2,9 +2,12 @@ import asyncio
 import logging
 import logging.handlers
 import os
+import sys
+
 import discord
 from discord.ext import commands
 from dotenv import load_dotenv
+
 from db import Database
 
 # load .env file
@@ -15,13 +18,24 @@ cogs = ["cogs.basiccommands", "cogs.musicplayer", "cogs.misc"]
 token = os.getenv("DISCORD_TOKEN")
 prefix = os.getenv("DISCORD_PREFIX")
 
-
-# logging setup
-handler = logging.FileHandler(filename="discord.log", encoding="utf-8", mode="w")
+# log formatter
 dt_fmt = "%Y-%m-%d %H:%M:%S"
 formatter = logging.Formatter(
     "[{asctime}] [{levelname:<8}] {name}: {message}", dt_fmt, style="{"
 )
+# File handler for logs
+file_handler = logging.FileHandler(
+    filename="logs/echoknight.log", encoding="utf-8", mode="w"
+)
+file_handler.setFormatter(formatter)
+
+# Stream Handler - Logs internal logging to console
+stream_handler = logging.StreamHandler(sys.stdout)
+stream_handler.setFormatter(formatter)
+logging.getLogger().addHandler(stream_handler)
+
+# Apply handlers
+logging.basicConfig(level=logging.INFO, handlers=[file_handler, stream_handler])
 
 
 class Bot(commands.Bot):
@@ -34,7 +48,7 @@ class Bot(commands.Bot):
         self.db = Database()
 
         discord.utils.setup_logging(
-            handler=handler, formatter=formatter, level=logging.INFO
+            handler=file_handler, formatter=formatter, level=logging.INFO
         )
         super().__init__(command_prefix=prefix, intents=intents, help_command=None)
 
