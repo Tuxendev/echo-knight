@@ -1,18 +1,8 @@
+name: Build and Push Docker Image
+
+#manual dispatch for now
 on:
   workflow_dispatch:
-    inputs:
-      major:
-        description: 'Increment Major Version'
-        required: false
-        default: '0'
-      minor:
-        description: 'Increment Minor Version'
-        required: false
-        default: '0'
-      patch:
-        description: 'Increment Patch Version'
-        required: false
-        default: '0'
 
 jobs:
   build:
@@ -26,19 +16,28 @@ jobs:
         with:
           fetch-depth: 0  # Ensure we get all tags
 
-      - name: Get latest tag
+      - name: Get latest tag and calculate next version
         id: version
         run: |
+          bash -c '
+          # Get the latest tag, default to v0.0.0 if no tags exist
           latest_tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
           echo "Latest tag: $latest_tag"
 
           # Extract major, minor, patch from the tag
           IFS="." read -r major minor patch <<< "${latest_tag#v}"
 
-          # Add input version values
-          major=$((major + ${INPUT_MAJOR}))
-          minor=$((minor + ${INPUT_MINOR}))
-          patch=$((patch + ${INPUT_PATCH}))
+          # Check the commit message for keywords to decide which part to increment
+          if [[ $(git log -1 --pretty=%B) =~ \#major ]]; then
+            major=$((major + 1))
+            minor=0
+            patch=0
+          elif [[ $(git log -1 --pretty=%B) =~ \#minor ]]; then
+            minor=$((minor + 1))
+            patch=0
+          else
+            patch=$((patch + 1))
+          fi
 
           # Create the new tag
           new_tag="v$major.$minor.$patch"
@@ -46,6 +45,7 @@ jobs:
 
           # Set the new version as an output
           echo "new_tag=$new_tag" >> $GITHUB_ENV
+          '
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v1
