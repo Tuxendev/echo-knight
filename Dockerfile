@@ -1,5 +1,5 @@
 # Use Python 3.11 to avoid potential issues with 3.13
-FROM python:3.11-slim-bookworm
+FROM python:3.13-bookworm
 
 # Set the working directory in the container
 WORKDIR /app

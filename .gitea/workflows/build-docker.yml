@@ -3,7 +3,7 @@ name: Build and Push Docker Image
 on:
   push:
     branches:
-      - main  # Only trigger for push to the main branch
+      - *  # changed to * for dev purposes
 
 jobs:
   build:
