@@ -38,6 +38,33 @@ logging.getLogger().addHandler(stream_handler)
 logging.basicConfig(level=logging.INFO, handlers=[file_handler, stream_handler])
 
 
+def run_startup_sequence():
+    banner = r"""   ▄████████  ▄████████    ▄█    █▄     ▄██████▄          ▄█   ▄█▄ ███▄▄▄▄    ▄█     ▄██████▄     ▄█    █▄        ███     
+  ███    ███ ███    ███   ███    ███   ███    ███        ███ ▄███▀ ███▀▀▀██▄ ███    ███    ███   ███    ███   ▀█████████▄ 
+  ███    █▀  ███    █▀    ███    ███   ███    ███        ███▐██▀   ███   ███ ███▌   ███    █▀    ███    ███      ▀███▀▀██ 
+ ▄███▄▄▄     ███         ▄███▄▄▄▄███▄▄ ███    ███       ▄█████▀    ███   ███ ███▌  ▄███         ▄███▄▄▄▄███▄▄     ███   ▀ 
+▀▀███▀▀▀     ███        ▀▀███▀▀▀▀███▀  ███    ███      ▀▀█████▄    ███   ███ ███▌ ▀▀███ ████▄  ▀▀███▀▀▀▀███▀      ███     
+  ███    █▄  ███    █▄    ███    ███   ███    ███        ███▐██▄   ███   ███ ███    ███    ███   ███    ███       ███     
+  ███    ███ ███    ███   ███    ███   ███    ███        ███ ▀███▄ ███   ███ ███    ███    ███   ███    ███       ███     
+  ██████████ ████████▀    ███    █▀     ▀██████▀         ███   ▀█▀  ▀█   █▀  █▀     ████████▀    ███    █▀       ▄████▀   
+                                                         ▀                                                                """
+    logging.info("\n" + banner)
+
+    boot_lines = [
+        ">> Initializing ECHO mainframe...",
+        ">> Linking neural net interface...",
+        ">> Calibrating voice nodes...",
+        ">> Loading audio engine v3.4.1...",
+        ">> Establishing database uplink...",
+        ">> Running security sweep... OK",
+        ">> Activating knight protocol stack...",
+        ">> Boot sequence complete....",
+    ]
+
+    for line in boot_lines:
+        logging.info(line)
+
+
 class Bot(commands.Bot):
     def __init__(self) -> None:
         intents = discord.Intents.default()
@@ -50,6 +77,7 @@ class Bot(commands.Bot):
         discord.utils.setup_logging(
             handler=file_handler, formatter=formatter, level=logging.INFO
         )
+        run_startup_sequence()
         super().__init__(command_prefix=prefix, intents=intents, help_command=None)
 
     async def setup_hook(self) -> None:
@@ -58,17 +86,17 @@ class Bot(commands.Bot):
         # Load cogs
         for cog in cogs:
             await self.load_extension(cog)
-            print(f"Loaded {cog}")
             logging.info(f"Loaded {cog}")
 
     async def on_ready(self) -> None:
-        logging.info(f"logged in as {self.user} | {self.user.id}")
-        print(f"Bot connected as {self.user} | {self.user.id} ")
+        logging.info(f"Logged in as {self.user} | {self.user.id}")
 
 
+# placehold defines bot shit doesn't work otherwise
 bot = Bot()
 
 
+# main function calls bot
 async def main() -> None:
     async with bot:
         await bot.start(token)
