@@ -10,7 +10,8 @@ from discord.ext import commands
 
 
 class MusicPlayer(commands.Cog):
-    """ Music player class for echo knight """
+    """Music player class for echo knight"""
+
     def __init__(self, bot):
         self.bot = bot
         self.lavalink = os.getenv("LAVALINK_URI")
@@ -66,7 +67,7 @@ class MusicPlayer(commands.Cog):
         # Add source (YouTube, Spotify) information if available
         if track.source:
             embed.add_field(name="Source", value=track.source, inline=True)
-        logging.info(f'Playing {track.title}')
+        logging.info(f"Playing {track.title}")
         await player.home.send(embed=embed)
 
     @commands.Cog.listener()
@@ -81,7 +82,6 @@ class MusicPlayer(commands.Cog):
             return
 
         if not player.queue and not player.playing:  # If queue is empty, disconnect
-
             await player.disconnect()
             await player.home.send("🎵 No more songs in the queue. I'm disconnecting.")
 
@@ -299,14 +299,13 @@ class MusicPlayer(commands.Cog):
         await ctx.send(embed=embed)
 
     @commands.command()
-    async def volume(self , ctx: commands.Context , volume: int):
+    async def volume(self, ctx: commands.Context, volume: int):
         """controls volume of player using int 0-1000"""
-        player: wavelink.Player = cast(wavelink.Player , ctx.voice_client)
+        player: wavelink.Player = cast(wavelink.Player, ctx.voice_client)
         # accepts 0-1000 as an option
         await player.set_volume(volume)
-        logging.info(f'player volume set to {player.volume} by {ctx.author}')
-        await ctx.send(f'Volume set to {player.volume}')
-
+        logging.info(f"player volume set to {player.volume} by {ctx.author}")
+        await ctx.send(f"Volume set to {player.volume}")
 
 
 async def setup(bot):

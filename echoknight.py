@@ -51,14 +51,14 @@ def run_startup_sequence():
     logging.info("\n" + banner)
 
     boot_lines = [
-        ">> Initializing ECHO mainframe..." ,
-        ">> Linking neural net interface..." ,
-        ">> Calibrating voice nodes..." ,
-        ">> Loading audio engine v3.4.1..." ,
-        ">> Establishing database uplink..." ,
-        ">> Running security sweep... OK" ,
-        ">> Activating knight protocol stack..." ,
-        ">> Boot sequence complete...."
+        ">> Initializing ECHO mainframe...",
+        ">> Linking neural net interface...",
+        ">> Calibrating voice nodes...",
+        ">> Loading audio engine v3.4.1...",
+        ">> Establishing database uplink...",
+        ">> Running security sweep... OK",
+        ">> Activating knight protocol stack...",
+        ">> Boot sequence complete....",
     ]
 
     for line in boot_lines:
@@ -96,7 +96,7 @@ class Bot(commands.Bot):
 bot = Bot()
 
 
-#main function calls bot
+# main function calls bot
 async def main() -> None:
     async with bot:
         await bot.start(token)
