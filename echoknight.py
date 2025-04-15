@@ -8,13 +8,13 @@ import discord
 from discord.ext import commands
 from dotenv import load_dotenv
 
-from db import Database
+from modules.db import Database
 
 # load .env file
 load_dotenv()
 
 # bot vars
-cogs = ["cogs.basiccommands", "cogs.musicplayer", "cogs.misc"]
+cogs = ["cogs.basiccommands", "cogs.musicplayer", "cogs.misc", "cogs.aicom"]
 token = os.getenv("DISCORD_TOKEN")
 prefix = os.getenv("DISCORD_PREFIX")
 
