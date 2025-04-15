@@ -1,15 +1,16 @@
-import os
 import datetime
-import platform
-import discord
 import logging
+import os
+import platform
+
+import discord
 from discord.ext import commands
 
 
 class BasicCommands(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        self.db = bot.db
+        # self.db = bot.db
 
     @commands.command()
     async def ping(self, ctx):
