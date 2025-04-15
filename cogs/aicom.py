@@ -33,7 +33,7 @@ class AIcom(commands.Cog):
 
     @commands.command()
     async def ask(self, ctx: commands.Context, *, user_message) -> None:
-        await ctx.send('Prompt sent -- Awaiting response...')
+        await ctx.send("Prompt sent -- Awaiting response...")
         query = await self.ai.ai_query(user_message)
 
         if query:
