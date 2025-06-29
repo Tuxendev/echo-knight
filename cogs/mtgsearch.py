@@ -3,6 +3,7 @@ import discord
 from discord.ext import commands
 import aiohttp
 
+
 class MTGSearch(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
@@ -22,7 +23,7 @@ class MTGSearch(commands.Cog):
             title=data["name"],
             url=data["scryfall_uri"],
             description=data.get("oracle_text", "No rules text available."),
-            color=discord.Color.blurple()
+            color=discord.Color.blurple(),
         )
 
         if "image_uris" in data:
@@ -33,6 +34,7 @@ class MTGSearch(commands.Cog):
         )
 
         await ctx.send(embed=embed)
+
 
 # ✅ async setup function required for extensions in discord.py 2.x+
 async def setup(bot):
