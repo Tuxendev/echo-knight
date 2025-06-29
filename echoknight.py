@@ -14,7 +14,7 @@ from modules.db import Database
 load_dotenv()
 
 # bot vars
-cogs = ["cogs.basiccommands", "cogs.musicplayer", "cogs.misc", "cogs.aicom"]
+cogs = ["cogs.basiccommands", "cogs.misc", "cogs.musicplayer", "cogs.aicom", "cogs.mtgsearch"]
 token = os.getenv("DISCORD_TOKEN")
 prefix = os.getenv("DISCORD_PREFIX")
 
